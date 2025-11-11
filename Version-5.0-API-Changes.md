@@ -4,6 +4,8 @@ This document is for planning potential changes for v5.0. We intend for the v5 t
 
 * `Table.get()` returning the read-only frozen record that has directly enumerable properties. And using instance.update() to get a mutable interface to the data.
 
+* `Table.get()` should have stricter arguments. Current `Table.get(undefined)` returns a query for all entries, which is an easy way to mistakenly trigger a query with something like `Table.get(obj.propertyThatMightNotHaveaValue)`. Queries from `Table.get()` should be explicit.
+
 * Having cache tables always resolve to the origin, whenever a record is accessed, has not been popular. Might want to rethink that.
 
 * Drop or deprecate the `start`/`startOnMainThread` functions for extensions (replace with `handleComponent`).
