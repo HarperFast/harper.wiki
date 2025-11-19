@@ -17,3 +17,5 @@ This document is for planning potential changes for v5.0. We intend for the v5 t
 * Ensure that all operations return primary key instead of hash_attribute
 
 * Define sources as a property of the current/extended table class rather than the base Table resource (through closures)
+
+* Remove `blob.save()`. It only sets a flag, and misleading because it implies that is actively saving something.
