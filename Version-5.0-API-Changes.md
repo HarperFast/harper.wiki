@@ -8,6 +8,8 @@ This document is for planning potential changes for v5.0. We intend for the v5 t
 
 * `Table.get()` should have stricter arguments. Currently, `Table.get(undefined)` returns a query for all entries, which is an easy way to mistakenly trigger a query with something like `Table.get(obj.propertyThatMightNotHaveaValue)`. Queries from `Table.get()` should be explicit.
 
+* Add a `Table#save()` instance method for saving the state of an updating instance.
+
 * Add `getContext()` (and possibly `getCurrentUser()`) function as a top-level function.
 
 * Having cache tables always resolve to the origin, whenever a record is accessed, has not been popular. Might want to rethink that.
