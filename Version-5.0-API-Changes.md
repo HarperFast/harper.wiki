@@ -2,9 +2,13 @@ This document is for planning potential changes for v5.0. We intend for the v5 t
 
 * Only enable SQL with configuration (disable by default). We may consider other ways of more strongly deprecating SQL usage.
 
-* `Table.get()` returning the read-only frozen record that has directly enumerable properties. And using instance.update() to get a mutable interface to the data.
+* `Table.get()` and `instance.get()` should return the read-only frozen record that has directly enumerable properties (unless explicit opt-out with loadAsInstance=true). And we should use `Table.update()` to get a mutable interface to the data.
 
-* `Table.get()` should have stricter arguments. Current `Table.get(undefined)` returns a query for all entries, which is an easy way to mistakenly trigger a query with something like `Table.get(obj.propertyThatMightNotHaveaValue)`. Queries from `Table.get()` should be explicit.
+* Despite claims in the documentation, we will not make the `static loadAsInstance=false` signature for `instance.post(target, data)` and `instance.put(target, data)` the default.
+
+* `Table.get()` should have stricter arguments. Currently, `Table.get(undefined)` returns a query for all entries, which is an easy way to mistakenly trigger a query with something like `Table.get(obj.propertyThatMightNotHaveaValue)`. Queries from `Table.get()` should be explicit.
+
+* Add `getContext()` (and possibly `getCurrentUser()`) function as a top-level function.
 
 * Having cache tables always resolve to the origin, whenever a record is accessed, has not been popular. Might want to rethink that.
 
